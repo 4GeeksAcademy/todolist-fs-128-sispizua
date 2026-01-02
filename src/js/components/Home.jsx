@@ -8,40 +8,47 @@ const Home = () => {
 	const [inputTask, setInputTask] = useState("")
 	const [list, setList] = useState([])
 
-	const handleClick = () => {
-		if (inputTask.trim() == "") {
-			alert("No escribiste ninguna tarea")
-			return
+	const handleKeyUp = (e) => {
+		if (e.key === "Enter") {
+			if (inputTask.trim() == "") {
+				alert("No escribiste ninguna tarea")
+				return
+			}
+			setList([...list, inputTask.trim()]);
+			setInputTask("");
 		}
-		setList([...list, inputTask.trim()]);
-		setInputTask("");
+
+	}
+	const deleteTask = (index) => {
+		setList(list.filter((i, currentindex) => index != currentindex))
 	}
 
 	return (
 		<div className="text-center container todoList">
-			<h1>Todos</h1>
+			<h1>Lista de tareas</h1>
 			<input
+				placeholder="¿Que tareas deseas agregar?"
 				className="tareas"
 				type="text"
 				value={inputTask}
 				onChange={(e) => setInputTask(e.target.value)}
+				onKeyUp={handleKeyUp}
 			/>
-			<button onClick={handleClick}>Agregar tarea</button>
-			<div className="">
-				{
-					list.map((inputTask) => {
-						return (
-							<div>
-								<p className="lista">{inputTask} </p>
+			{
+				list.map((inputTask, index) => {
+					return (
+						<div>
+							<p className="lista">{inputTask} <i onClick={() => deleteTask(index)} className="fa-solid fa-xmark trashIcon"></i></p>
 
-							</div>
-						)
+						</div>
+					)
 
-					})
+				})
 
-				}
+			}
 
-			</div>
+
+			<p className="pendientes">tienes {list.length} tarea pendiente</p>
 		</div>
 	);
 };
