@@ -1,0 +1,20 @@
+.todoList{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.tareas{
+    height: 35px;
+    width: 300px;
+    border: 2px solid black;
+}
+
+
+.lista{
+    height: 35px;
+    width: 300px;
+    border: 1px 1px 0px 1px solid gray;
+    margin: 0px;
+}
